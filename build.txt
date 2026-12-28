@@ -1,0 +1,3 @@
+✔ [1593/1596] Built SwartzGQ
+✔ [1595/1596] Built Examples
+Build completed successfully.

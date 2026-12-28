@@ -1,0 +1,205 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+✔ [1593/1596] Built SwartzGQ
+✔ [1595/1596] Built Examples
+Build completed successfully.
+structure Swartz.IsGQ.{u_1, u_2} {P : Type u_1} {L : Type u_2} (I : P → L → Prop) (s t : ℕ) : Prop
+number of parameters: 5
+fields:
+  Swartz.IsGQ.inhabited : Nonempty P
+  Swartz.IsGQ.degree : ∀ (p : P), Nat.card { l // I p l } = t + 1
+  Swartz.IsGQ.size : ∀ (l : L), Nat.card { p // I p l } = s + 1
+  Swartz.IsGQ.join : ∀ {p q : P} {l m : L}, p ≠ q → I p l → I q l → I p m → I q m → l = m
+  Swartz.IsGQ.meet : ∀ {l m : L} {p q : P}, l ≠ m → I p l → I p m → I q l → I q m → p = q
+  Swartz.IsGQ.axiomGQ : ∀ (p : P) (l : L), ¬I p l → ∃! u, I p u.2 ∧ I u.1 u.2 ∧ I u.1 l
+constructor:
+  Swartz.IsGQ.mk.{u_1, u_2} {P : Type u_1} {L : Type u_2} {I : P → L → Prop} {s t : ℕ} (inhabited : Nonempty P)
+    (degree : ∀ (p : P), Nat.card { l // I p l } = t + 1) (size : ∀ (l : L), Nat.card { p // I p l } = s + 1)
+    (join : ∀ {p q : P} {l m : L}, p ≠ q → I p l → I q l → I p m → I q m → l = m)
+    (meet : ∀ {l m : L} {p q : P}, l ≠ m → I p l → I p m → I q l → I q m → p = q)
+    (axiomGQ : ∀ (p : P) (l : L), ¬I p l → ∃! u, I p u.2 ∧ I u.1 u.2 ∧ I u.1 l) : Swartz.IsGQ I s t
+Swartz.theorem_1_1.{u_1, u_2} {P : Type u_1} {L : Type u_2} [Fintype P] [Fintype L] {s : ℕ} (hs : 3 ≤ s)
+  (I : P → L → Prop) : ¬Swartz.IsGQ I s (s ^ 2 - s)
+Swartz.dual_theorem_1_1.{u_1, u_2} {P : Type u_1} {L : Type u_2} [Fintype P] [Fintype L] {t : ℕ} (ht : 3 ≤ t)
+  (I : P → L → Prop) : ¬Swartz.IsGQ I (t ^ 2 - t) t
+Swartz.corollary_1_2.{u_1, u_2} {P : Type u_1} {L : Type u_2} [Fintype P] [Fintype L] {s t : ℕ} (hs : 3 ≤ s)
+  {I : P → L → Prop} (H : Swartz.IsGQ I s t) (hlt : t < s ^ 2) : t ≤ s ^ 2 - s - 1
+Swartz.parameter_bounds.{u_1, u_2} {P : Type u_1} {L : Type u_2} [Fintype P] [Fintype L] {I : P → L → Prop} {s t : ℕ}
+  (H : Swartz.IsGQ I s t) (hs : 1 < s) (ht : 1 < t) : s + t ∣ s * t * (s + 1) * (t + 1) ∧ s ≤ t ^ 2 ∧ t ≤ s ^ 2
+Swartz.Small.example_2_2 : Swartz.IsGQ Swartz.Small.Inc 2 2
+Swartz.Sharp.example_3_5_incidence : Swartz.IsGQ Swartz.Sharp.example_3_5.incident 3 (3 ^ 2 - 3 - 1)
+Swartz.IsGQ.lines_nonempty.{u_1, u_2} {P : Type u_1} {L : Type u_2} {I : P → L → Prop} {s t : ℕ}
+  (H : Swartz.IsGQ I s t) : Nonempty L
+GQ.perp_triple.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (p x y : P) :
+  G.perp {p, x, y} = G.centers p x y
+GQ.F_at_root.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1)) {p : P}
+  {f : P → ℚ} (hf : G.Root p f) (a : P) : G.F a f p = (↑s - 1) * f a
+GQ.K_entries.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1))
+  (hs : 0 < ↑s) (p x y : P) :
+  G.K p x y =
+    if x ∈ G.cone p ∨ y ∈ G.cone p then 0
+    else if x = y then ↑s - 1 else if y ∈ G.cone x then -1 else ↑s - ↑(G.centers p x y).card
+GQ.D_at_root.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1)) {p : P}
+  {f : P → ℚ} (hf : G.Root p f) (a : P) : G.D p a f p = 0
+GQ.D_on_root.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1)) {p : P}
+  {f g : P → ℚ} (hg : G.Root p g) (a : P) : GQ.pair (G.D p a f) g = ↑s * (GQ.pair f g - ↑s * ∑ y ∈ G.cone a, f y * g y)
+GQ.D_cross.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1)) {p : P}
+  {f : P → ℚ} (hf : G.Root p f) (q : P) : GQ.pair (G.K q p) (G.D p q f) = 0
+GQ.D_norm.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1)) {p : P}
+  {f : P → ℚ} (hf : G.Root p f) (a : P) :
+  GQ.pair (G.D p a f) (G.D p a f) = ↑s ^ 2 * (GQ.pair f f - ↑s * ∑ y ∈ G.cone a, f y * f y)
+GQ.lemma_2_7.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1))
+  (hs : 0 < ↑s) (p : P) {x q : P} (hx : x ∈ G.cone q) : G.D p q (G.K p x) = 0
+GQ.cone_product.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1))
+  (hs : 0 < ↑s) (p a x y : P) (hx : x ∈ G.cone a) : ∑ z ∈ G.cone a, G.K p x z * G.K p z y = ↑s ^ 2 * G.K p x y
+GQ.trace_formula.{u_1} {P : Type u_1} [DecidableEq P] [Fintype P] {s t : ℕ} (G : GQ P s t) (ht : ↑t = ↑s * (↑s - 1))
+  (hs : 0 < ↑s) {p q : P} (h : q ∉ G.cone p) : (G.compression p q).trace = ↑s ^ 2 - 3 * ↑s + 4 - 2 / ↑s
+'GQ.pencil' depends on axioms: [propext, Quot.sound]
+'GQ.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.mem_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.cone_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.on_line' depends on axioms: [propext, Quot.sound]
+'GQ.apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.line_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.one_foot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.adjacent_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.line_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.pencil_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.incidence_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.pencil_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.cone_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.distant_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.along_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.e_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.pair_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.cone_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.e_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.K_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.K_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.K_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.D_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.D_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.D_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.D_on_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.D_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.local_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.sum_deficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.line_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.K_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.cone_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.trace_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.compression_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.distant_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.impossible_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.adjacency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.incidence_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.balanced_iff_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.e_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.root_pair_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.deficit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.deficit_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.lemma_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.balancedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.rootSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.FLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.DLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.OrthogonalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.pair_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.KLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.KLinear_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.Dmap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.F_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.KLinear_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.KLinear_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.K_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.center_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.K_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.affine_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.K_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.point_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.e_pair_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.e_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.fullProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.full_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.classical_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.e_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.e_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.square_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.cube_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.cube_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.higman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.IsGQ.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.IsGQ.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.IsGQ.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.IsGQ.block_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.IsGQ.block_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.IsGQ.toGQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.dual_theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.incident' depends on axioms: [propext, Quot.sound]
+'GQ.incidence_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.parameter_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Small.mask' depends on axioms: [propext]
+'Swartz.Small.Inc' depends on axioms: [propext]
+'Swartz.Small.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Small.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Small.join' depends on axioms: [propext]
+'Swartz.Small.foot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Small.example_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.step' depends on axioms: [propext]
+'Swartz.Sharp.inj' depends on axioms: [propext]
+'Swartz.Sharp.origin' depends on axioms: [propext]
+'Swartz.Sharp.independent' depends on axioms: [propext]
+'Swartz.Sharp.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.foot_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.cancel' depends on axioms: [propext, Quot.sound]
+'Swartz.Sharp.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.mem_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.mem_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.self_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.line_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.unique_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.line_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.example_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.Sharp.example_3_5_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.mem_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.perp_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.perp_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQ.D_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swartz.IsGQ.lines_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom reports for 149 declarations.
